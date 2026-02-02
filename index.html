@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Sweet Yams🍠 - Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f9c5d1 0%, #fce1e8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #5a2d3e;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #d63384;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nickname-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .name-bubble {
+            background-color: #ffafcc;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(214, 51, 132, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .name-bubble:hover {
+            transform: scale(1.05);
+        }
+        
+        .name-label {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #5a2d3e;
+        }
+        
+        .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            font-weight: bold;
+        }
+        
+        .heart-divider {
+            font-size: 3rem;
+            color: #ff4d8d;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .question-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin: 40px auto;
+            max-width: 700px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border: 3px dashed #ffafcc;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-box h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+        
+        .question-box p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #5a2d3e;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .valentine-btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        #yesBtn {
+            background-color: #ffafcc;
+            color: #5a2d3e;
+        }
+        
+        #yesBtn:hover {
+            background-color: #ff85a2;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(255, 111, 145, 0.4);
+        }
+        
+        #noBtn {
+            background-color: #c8e7ff;
+            color: #5a2d3e;
+            position: relative;
+        }
+        
+        #noBtn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+        
+        .message {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin: 40px auto;
+            max-width: 700px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border: 3px solid #ffafcc;
+            animation: fadeIn 1s ease;
+        }
+        
+        .message h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #d63384;
+            margin-bottom: 25px;
+        }
+        
+        .message p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #5a2d3e;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-top: 30px;
+            text-align: right;
+        }
+        
+        .sweet-potato {
+            font-size: 3rem;
+            margin: 0 10px;
+            animation: float 3s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 141, 0.7);
+            font-size: 24px;
+            animation: falling 5s linear infinite;
+        }
+        
+        @keyframes falling {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                top: 110%;
+                transform: translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .interactive-elements {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .interactive-btn {
+            padding: 12px 25px;
+            background-color: #ffafcc;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #5a2d3e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .interactive-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        footer {
+            margin-top: 40px;
+            color: #5a2d3e;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.2rem;
+            }
+            
+            .question-box h2 {
+                font-size: 2.5rem;
+            }
+            
+            .name-bubble {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+            
+            .valentine-btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+            }
+            
+            .message h2 {
+                font-size: 3rem;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>To My Sweet Yams🍠</h1>
+            <p>A special question from your Pookie ❤️</p>
+        </div>
+        
+        <div class="nickname-display">
+            <div class="name-bubble">
+                <div class="name-label">That's you</div>
+                <div class="name">Yams🍠</div>
+            </div>
+            
+            <div class="heart-divider">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <div class="name-bubble">
+                <div class="name-label">That's me</div>
+                <div class="name">Pookie</div>
+            </div>
+        </div>
+        
+        <div class="question-box">
+            <h2>My Dearest Yams🍠,</h2>
+            <p>Every moment with you is sweeter than the last, and I can't imagine my life without you in it. You make every day feel like a celebration of love.</p>
+            <p>So I have a very important question to ask you...</p>
+            
+            <div class="interactive-elements">
+                <button class="interactive-btn" id="complimentBtn">
+                    <i class="fas fa-heart"></i> Send a compliment
+                </button>
+                <button class="interactive-btn" id="memoryBtn">
+                    <i class="fas fa-star"></i> Share a memory
+                </button>
+                <button class="interactive-btn" id="jokeBtn">
+                    <i class="fas fa-laugh"></i> Tell a joke
+                </button>
+            </div>
+        </div>
+        
+        <div class="question-box">
+            <h2>Will you be my Valentine?</h2>
+            <p>I promise to make it the most special day filled with love, laughter, and sweet potatoes! <span class="sweet-potato">🍠</span></p>
+            
+            <div class="buttons">
+                <button class="valentine-btn" id="yesBtn">YES! Absolutely!</button>
+                <button class="valentine-btn" id="noBtn">Umm... Maybe?</button>
+            </div>
+        </div>
+        
+        <div class="message" id="successMessage">
+            <h2>Yay! You've made Pookie the happiest! <i class="fas fa-heart"></i></h2>
+            <p>I'm so excited to celebrate Valentine's Day with you, my sweet Yams🍠!</p>
+            <p>Get ready for a day filled with all your favorite things - sweet treats, cozy moments, and lots of cuddles.</p>
+            <p>I promise to make it a day you'll always remember. Thank you for saying yes!</p>
+            <p>All my love, now and always,</p>
+            <div class="signature">Your Pookie ❤️</div>
+            
+            <div class="interactive-elements" style="margin-top: 30px;">
+                <button class="interactive-btn" id="dateIdeaBtn">
+                    <i class="fas fa-calendar-alt"></i> Get a date idea
+                </button>
+                <button class="interactive-btn" id="loveNoteBtn">
+                    <i class="fas fa-envelope"></i> Read a love note
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Made with <i class="fas fa-heart" style="color: #d63384;"></i> by Pookie for Yams🍠</p>
+            <p>© Valentine's Day 2023 - Forever</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create falling hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 30;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Create sparkle effect
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            
+            document.body.appendChild(sparkle);
+            
+            // Animate sparkle
+            sparkle.animate([
+                { transform: 'scale(0) rotate(0deg)', opacity: 1 },
+                { transform: 'scale(1) rotate(180deg)', opacity: 0 }
+            ], {
+                duration: 600,
+                easing: 'ease-out'
+            });
+            
+            // Remove sparkle after animation
+            setTimeout(() => {
+                sparkle.remove();
+            }, 600);
+        }
+        
+        // Interactive button event listeners
+        document.getElementById('yesBtn').addEventListener('click', function() {
+            document.getElementById('successMessage').style.display = 'block';
+            document.querySelector('.buttons').style.display = 'none';
+            
+            // Create celebration effect
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createSparkle(x, y);
+                }, i * 50);
+            }
+            
+            // Play success sound
+            const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3');
+            audio.volume = 0.3;
+            audio.play().catch(e => console.log("Audio play failed:", e));
+        });
+        
+        // Make the "No" button move away when hovered
+        const noBtn = document.getElementById('noBtn');
+        noBtn.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Change text sometimes
+            const texts = ['Umm... Maybe?', 'Are you sure?', 'Think again!', 'Try the other button!', 'Pookie will be sad!'];
+            noBtn.textContent = texts[Math.floor(Math.random() * texts.length)];
+        });
+        
+        // Interactive buttons
+        document.getElementById('complimentBtn').addEventListener('click', function() {
+            const compliments = [
+                "You have the most beautiful smile!",
+                "Your laughter is my favorite sound.",
+                "You make every day brighter just by being in it.",
+                "You're the sweetest person I know - sweeter than any yam!",
+                "I love how you always know how to make me feel better.",
+                "You're not just my girlfriend, you're my best friend.",
+                "I fall for you more every single day."
+            ];
+            
+            alert(compliments[Math.floor(Math.random() * compliments.length)]);
+        });
+        
+        document.getElementById('memoryBtn').addEventListener('click', function() {
+            const memories = [
+                "Remember our first date? I was so nervous but you made me feel at ease instantly.",
+                "I'll never forget the time we stayed up all night talking. That's when I knew you were special.",
+                "That rainy day we spent watching movies together was perfect. Just you, me, and endless cuddles.",
+                "Our first adventure together - getting lost but not caring because we were together.",
+                "The way you look at me sometimes makes my heart feel like it might burst with happiness."
+            ];
+            
+            alert(memories[Math.floor(Math.random() * memories.length)]);
+        });
+        
+        document.getElementById('jokeBtn').addEventListener('click', function() {
+            const jokes = [
+                "Why did the sweet potato cross the road? To get to its yams!",
+                "What do you call a fake sweet potato? An imposter! (Get it? Im-pota-to?)",
+                "Why don't sweet potatoes ever get into arguments? Because they're too sweet!",
+                "What's a sweet potato's favorite type of music? Yam-azing tunes!",
+                "How do sweet potatoes send messages? By yam-ail!"
+            ];
+            
+            alert(jokes[Math.floor(Math.random() * jokes.length)]);
+        });
+        
+        document.getElementById('dateIdeaBtn').addEventListener('click', function() {
+            const dateIdeas = [
+                "A cozy night in with homemade dinner, your favorite movies, and cuddles",
+                "A picnic in the park with all your favorite snacks and a sweet potato dish!",
+                "A surprise day trip to somewhere we've never been before",
+                "A cooking class where we learn to make sweet potato desserts together",
+                "A stargazing night with blankets, hot chocolate, and lots of cuddles"
+            ];
+            
+            alert("Date Idea: " + dateIdeas[Math.floor(Math.random() * dateIdeas.length)]);
+        });
+        
+        document.getElementById('loveNoteBtn').addEventListener('click', function() {
+            const loveNotes = [
+                "My sweet Yams, every day with you feels like a dream I never want to wake up from.",
+                "Pookie here - just thinking about how lucky I am to have you in my life.",
+                "To my yam-tastic girlfriend: You're the sweetest thing in my life, and I'm so grateful for you.",
+                "Even on the toughest days, knowing I have you makes everything better. Love, Pookie.",
+                "If I had to choose between all the sweet potatoes in the world and you, I'd choose you every time."
+            ];
+            
+            alert("Love Note: " + loveNotes[Math.floor(Math.random() * loveNotes.length)]);
+        });
+        
+        // Add click sparkles to the entire page
+        document.addEventListener('click', function(e) {
+            createSparkle(e.clientX, e.clientY);
+        });
+        
+        // Initialize the page
+        window.onload = function() {
+            createHearts();
+            
+            // Add some initial sparkles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createSparkle(x, y);
+                }, i * 100);
+            }
+        };
+    </script>
+</body>
+</html>
